@@ -1,0 +1,11 @@
+{
+  "id": "ActSelector",
+  "name": "阶段开关",
+  "author": "Natsuki",
+  "description": "在选人界面按阶段开关候选幕（原版与各模组的幕变体），开局只从开着的幕里随机；联机以房主设置为准。",
+  "version": "0.1.0",
+  "min_game_version": "0.114.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": true
+}

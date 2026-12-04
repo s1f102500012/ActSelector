@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>ActSelector</AssemblyName>
+    <RootNamespace>ActSelector</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ActSelectorSts2Target Condition="'$(ActSelectorSts2Target)' == ''">0.114.0</ActSelectorSts2Target>
+    <GameDataDir Condition="'$(GameDataDir)' == ''">$(STS2_DATA_DIR)</GameDataDir>
+    <GameDataDir Condition="'$(GameDataDir)' == ''">$(MSBuildThisFileDirectory)../refs/$(ActSelectorSts2Target)</GameDataDir>
+  </PropertyGroup>
+
+  <Target Name="CheckGameDataDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameDataDir)/sts2.dll')"
+           Text="找不到 $(GameDataDir)/sts2.dll。用 -p:GameDataDir=&lt;游戏的 data_sts2_* 目录&gt; 或环境变量 STS2_DATA_DIR 指定（Could not find sts2.dll; point GameDataDir at the game's data_sts2_* folder）。" />
+  </Target>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="TargetGameVersion" Value="$(ActSelectorSts2Target)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../examples/ActSelectorBridge.cs" Link="Dev/ActSelectorBridge.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="sts2">
+      <HintPath>$(GameDataDir)/sts2.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GodotSharp">
+      <HintPath>$(GameDataDir)/GodotSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GameDataDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

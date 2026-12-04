@@ -1,0 +1,16 @@
+{
+  "acts": [
+    {
+      "id": "MYMOD_ACT_EXAMPLE_ACT",
+      "default": "off",
+      "name": { "zhs": "示例幕", "eng": "Example Act" },
+      "source": { "zhs": "示例模组", "eng": "Example Mod" },
+      "image": "art/example_act.png"
+    },
+    {
+      "id": "MYMOD_ACT_EVENT_ONLY_ACT",
+      "hidden": true,
+      "default": "off"
+    }
+  ]
+}
